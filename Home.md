@@ -2,7 +2,7 @@
 
 > Updated 19/10/2026 · Product discovery & project foundation.
 
-**Product direction:** lời hẹn tự học với 1–3 bạn quen → giờ rõ → RSVP → nhắc → check-in → outcome tự báo cáo. H1 còn cần kiểm chứng so với chat/lịch; hoãn public rooms và chat/video riêng.
+**Product direction:** lời hẹn tự học với 1-3 bạn quen → giờ rõ → RSVP → nhắc → check-in → outcome tự báo cáo. H1 còn cần kiểm chứng so với chat/lịch; hoãn public rooms và chat/video riêng.
 
 ## Mục lục theo đề
 
