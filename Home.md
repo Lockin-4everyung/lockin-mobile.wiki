@@ -30,6 +30,7 @@
 - [References và trạng thái nghiên cứu](12-Research-Review-References).
 - [Product rules / metric definitions](17-Product-Rules-Metrics).
 - [Follow-up protocol và mẫu ghi chép trống](18-Research-Protocol).
+- [Project Architecture: stack, modules, dữ liệu, quyền và đồng bộ](19-Project-Architecture).
 - [Figma - LockIn](https://www.figma.com/design/toEag0gceMnBkZudr5Yej0/LockIn), Hùng (Hungg101) phụ trách; link tham khảo do nhóm cung cấp, chưa đánh giá mức hoàn thành prototype.
 
 ## Điểm truy cập và tình trạng thực tế

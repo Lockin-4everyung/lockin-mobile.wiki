@@ -18,6 +18,7 @@
 - [16 Evidence Register](16-Evidence-Register)
 - [17 Product Rules Metrics](17-Product-Rules-Metrics)
 - [18 Research Protocol](18-Research-Protocol)
+- [19 Project Architecture](19-Project-Architecture)
 
 - [Survey summary](Survey-Summary)
 - [Survey aggregate](Survey-Aggregates)
