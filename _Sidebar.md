@@ -19,6 +19,7 @@
 - [17 Product Rules Metrics](17-Product-Rules-Metrics)
 - [18 Research Protocol](18-Research-Protocol)
 - [19 Project Architecture](19-Project-Architecture)
+- [20 Prototype Updates](20-Prototype-Updates)
 
 - [Survey summary](Survey-Summary)
 - [Survey aggregate](Survey-Aggregates)

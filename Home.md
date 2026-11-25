@@ -31,7 +31,8 @@
 - [Product rules / metric definitions](17-Product-Rules-Metrics).
 - [Follow-up protocol và mẫu ghi chép trống](18-Research-Protocol).
 - [Project Architecture: stack, modules, dữ liệu, quyền và đồng bộ](19-Project-Architecture).
-- [Figma - LockIn](https://www.figma.com/design/toEag0gceMnBkZudr5Yej0/LockIn), Hùng (Hungg101) phụ trách; link tham khảo do nhóm cung cấp, chưa đánh giá mức hoàn thành prototype.
+- [Figma - LockIn_MobileApp](https://www.figma.com/design/7Vm0iAHHDj2LtIL7AGjpC7/LockIn_MobileApp), Hùng (Hungg101) phụ trách; bản prototype mới nhất (25/11/2026, sau usability test), bắt đầu từ page “Bắt đầu ở đây”.
+- [Prototype Updates: thay đổi sau usability test](20-Prototype-Updates).
 
 ## Điểm truy cập và tình trạng thực tế
 

@@ -2,6 +2,8 @@
 
 > 19/10/2026 · Scope để thiết kế và kiểm chứng H1, chưa phải sản phẩm đã triển khai.
 
+> Cập nhật 25/11/2026 · Đồng bộ với prototype Figma sau usability test Assignment 2 (xem [Prototype Updates](20-Prototype-Updates)).
+
 ## Primary goal và core value path
 
 “Tôi muốn hẹn tự học với 1–3 bạn quen, biết ai nhận lời và có bản ghi tham gia rõ ràng mà không phải điều phối nhiều tin nhắn.”
@@ -25,13 +27,13 @@ F-02 effort cao vẫn cần cho coherent path: không mời/nhận lời an toà
 | ID | Feature / need | Trace | Impact / effort | Quyết định |
 |---|---|---|---|---|
 | F-01 | Lịch của mình và tạo commitment: giờ tương lai, start/end/timezone rõ | E-01/E-02/E-03 → R-01 → US-01/US-09 | 3 / M (3 ngày) | MVP |
-| F-02 | Identity tối giản và mời 1–3 bạn đã xác định, link không làm lộ roster | E-03/E-06/E-07 → R-02/R-07 → US-02/US-03/US-08 | 3 / L (5) | MVP enabler, không xây social graph |
+| F-02 | Identity tối giản và mời 1–3 bạn đã xác định bằng email: app gửi email mời, mỗi phiên một link chung để chia sẻ thêm; link không làm lộ roster | E-03/E-06/E-07 → R-02/R-07 → US-02/US-03/US-08 | 3 / L (5) | MVP enabler, không xây social graph |
 | F-03 | Pending/Accepted/Declined/Expired; không auto-Accept | E-02/E-03 → R-02 → US-02/US-03 | 3 / M (2) | MVP |
 | F-04 | Check-in có xác nhận server, Late/Not confirmed rõ | E-02/H1 → R-04 → US-05 | 3 / M (3) | MVP |
 | F-05 | Một session của nhóm, giờ còn lại và bản ghi check-in; không khẳng định live presence | E-04 → R-05 → US-06 | 3 / M (2) | MVP giả thuyết cần test |
 | F-06 | Reminder tùy chọn trước giờ, lịch trong app khi không có quyền | E-08 → R-03 → US-04/US-09 | 2 / M (3) | MVP; local reminder trước |
-| F-07 | Completed/Left early/Unconfirmed tự báo; lịch sử ngắn của mình | H1 [P] → R-06 → US-07 | 2 / M (2) | MVP để đo follow-through |
-| F-08 | Creator hủy trước start; vô hiệu lời mời/nhắc cũ | Rủi ro lời hẹn thay đổi [I] → R-08 → US-10 | 3 / M (2) | MVP; đổi giờ bằng hủy rồi tạo mới |
+| F-07 | Completed/Left early/Unconfirmed tự báo; lịch sử ngắn của mình, có lọc và tìm theo tên buổi | H1 [P] → R-06 → US-07 | 2 / M (2) | MVP để đo follow-through |
+| F-08 | Creator sửa hoặc hủy trước khi mở check-in (start − 5 phút); đổi giờ báo mọi người; hủy vô hiệu lời mời/nhắc cũ | Rủi ro lời hẹn thay đổi [I]; usability test 25/11 → R-08 → US-10/US-11 | 3 / M (3) | MVP; từ 25/11 sửa tại chỗ thay cho hủy rồi tạo mới |
 
 Khoảng **22 person-day** development sơ bộ cho F-01–F-08, chưa gồm 4 ngày thiết kế, 5 ngày kiểm thử, 4 ngày phân tích/review và các ngày lịch chạy nghiên cứu. [Project plan](13-Project-Foundation-Plan) đã có roster 4 người, nhưng capacity và người phụ trách implementation chưa chốt nên chưa chứng minh đủ nguồn lực. [Project Architecture](19-Project-Architecture) chọn React Native + Expo + TypeScript và Supabase làm hướng triển khai; T-07 vẫn phải xác minh thiết bị, identity/invite và effort trước khi khóa kế hoạch build.
 
@@ -46,6 +48,6 @@ Khoảng **22 person-day** development sơ bộ cho F-01–F-08, chưa gồm 4 n
 
 ## Exclusions và điều kiện giảm scope
 
-Public rooms/matching, social feed, in-app chat/call/camera, OS blocking, leaderboard/streak, monetization, friend discovery và tự động nhận biết đang học đều ngoài MVP. Remote push cho lời mời, edit-time phức tạp và đồng bộ offline backdate cũng hoãn.
+Public rooms/matching, social feed, in-app chat/call/camera, OS blocking, leaderboard/streak, monetization, friend discovery và tự động nhận biết đang học đều ngoài MVP. Remote push cho lời mời và đồng bộ offline backdate cũng hoãn. Sửa phiên (giờ, nội dung, người được mời) đưa vào MVP từ 25/11 theo kết quả usability test, chỉ trước khi mở check-in.
 
 Nếu invite/onboarding quá nặng, giảm xuống prototype/link thử H1 trước. Nếu reminder bị từ chối, vẫn có lịch. Nếu sync không tin cậy, dừng suy luận attendance và sửa trước pilot. Nếu không đủ capacity, giảm participant count/platform hỗ trợ trước; giữ trọn create → invite → RSVP → check-in → outcome để còn kiểm tra core value.

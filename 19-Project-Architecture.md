@@ -2,6 +2,9 @@
 
 > 20/10/2026 · Kiến trúc được chọn cho hướng triển khai MVP: React Native + Expo + TypeScript và Supabase. Đây là bản thiết kế kỹ thuật, chưa phải hệ thống đã được xây dựng hoặc kiểm chứng trên thiết bị.
 
+> Cập nhật 25/11/2026 · Đồng bộ với prototype Figma sau usability test Assignment 2 (xem [Prototype Updates](20-Prototype-Updates)).
+> Phần mời và sửa phiên (mục 5–7) là đề xuất [P] theo prototype 25/11; T-07 cần xác minh chi phí SMTP và luồng link trước khi build.
+
 ## 1. Architectural decision
 
 LockIn sử dụng **kiến trúc module theo tính năng, phân lớp trong mobile app, kết hợp managed backend**. Mobile phụ trách giao diện, điều hướng và trạng thái hiển thị. Backend phụ trách danh tính, quyền truy cập, thời gian chuẩn và mọi thay đổi nghiệp vụ cần tính nhất quán.
@@ -109,12 +112,13 @@ Trong mỗi feature, tách `components`, `hooks`, `domain` và `data` khi có đ
 | `profiles` | `user_id`, `display_name` | Tham chiếu Auth user; không mở danh bạ profile công khai |
 | `commitments` | `id`, `creator_id`, `purpose`, `starts_at`, `ends_at`, `display_timezone`, `cancelled_at`, `version` | `ends_at > starts_at`; giờ UTC bằng `timestamptz`; creator tạo giờ tương lai |
 | `memberships` | `id`, `commitment_id`, `user_id` nullable trước khi nhận invite, `role`, `response`, `responded_at` | Creator Accepted; tối đa 4 slot gồm creator; một user không có hai membership trong cùng phiên |
-| `invitations` | `id`, `membership_id`, `target_email`, `token_hash`, `expires_at` | Một lời mời cho mỗi slot; email và token hash ở dữ liệu private; hết hiệu lực khi start/cancel |
+| `invitations` | `id`, `membership_id`, `target_email`, `email_sent_at`, `expires_at` | Một lời mời cho mỗi slot; email ở dữ liệu private; hết hiệu lực khi start/cancel hoặc khi bị bỏ khỏi danh sách |
+| `invite_links` | `commitment_id`, `token_hash`, `revoked_at` | Một link chung cho mỗi phiên; token chỉ dẫn tới phiên, quyền xem vẫn dựa vào email đã xác minh có trong `invitations` |
 | `check_ins` | `membership_id`, `confirmed_at` | Tối đa một check-in cho membership; chỉ server ghi thời gian |
 | `outcomes` | `membership_id`, `value`, `reported_at` | Self-report gắn với check-in; không cho sửa outcome của người khác |
 | `command_receipts` | `actor_id`, `request_id`, `command`, `payload_hash`, `result` | Unique actor/request; ngăn retry tạo tác dụng lần hai |
 
-Quan hệ chính: **user → memberships → commitment**; mỗi invitee slot có invitation, và mỗi membership có tối đa một check-in cùng một outcome. Token ngẫu nhiên đủ mạnh được server tạo; chỉ lưu hash. Nếu cần chia sẻ lại link sau khi mất token, cấp lại qua command được kiểm quyền và vô hiệu token cũ.
+Quan hệ chính: **user → memberships → commitment**; mỗi invitee slot có invitation, mỗi phiên có một invite link, và mỗi membership có tối đa một check-in cùng một outcome. Token ngẫu nhiên đủ mạnh được server tạo; chỉ lưu hash. Link chung không tự cấp quyền: người mở phải đăng nhập bằng email nằm trong danh sách mời.
 
 Create dùng một transaction để tạo commitment, creator membership và 1-3 invitee slots. Kiểm tra số lượng, email trùng và không tự mời chính mình tại server; khóa bản ghi khi cần để thao tác đồng thời không vượt giới hạn.
 
@@ -127,8 +131,8 @@ Attendance và outcome tách riêng: sau end, thiếu check-in là **Not confirm
 ### Identity và invite flow
 
 1. Creator đăng nhập bằng email OTP, nhập 1-3 email bạn muốn mời; hệ thống không dò hoặc tiết lộ email đó đã có tài khoản hay chưa.
-2. Server tạo các slot và link riêng. Creator chia sẻ link qua chat có sẵn; không gửi email invite tự động trong MVP.
-3. Người nhận mở link, đăng nhập/xác minh email. Backend đối chiếu email đã xác minh của Auth user với `target_email`, không tin email/user ID do request body tự khai.
+2. Server tạo các slot, một link chung cho phiên và gửi email mời đến từng email (cập nhật 25/11; trước đó: không gửi email, creator chia sẻ link riêng). Creator vẫn có thể sao chép/chia sẻ link chung qua chat có sẵn và gửi lại email cho người chưa trả lời.
+3. Người nhận mở link (từ email hoặc chat), đăng nhập/xác minh email. Backend đối chiếu email đã xác minh của Auth user với `target_email` của phiên, không tin email/user ID do request body tự khai.
 4. Trước Accept, RPC chỉ trả inviter, mục đích ngắn, giờ và policy cần cho quyết định. Token không tự cấp quyền xem roster.
 5. Accept trước start gắn slot với Auth user trong transaction; Decline hoặc hết hạn không mở quyền session. Link sai danh tính, bị hủy hoặc không hợp lệ trả thông báo chung, không lộ email người được mời.
 
@@ -140,7 +144,7 @@ Pilot dùng development build: nếu app đã cài, link mở route invite; nế
 
 | Actor | Read | Write |
 |---|---|---|
-| Creator | Session, responses, roster và outcomes | Hủy trước start; check-in/report của bản thân |
+| Creator | Session, responses, roster và outcomes | Sửa/hủy trước khi mở check-in; gửi lại email mời; check-in/report của bản thân |
 | Đúng invitee, Pending còn hạn | Invite projection tối thiểu | Accept/Decline trước start |
 | Accepted member | Session, roster, check-in và outcomes | Check-in/report của bản thân |
 | Declined/Expired | Response của mình nếu cần | Không đổi dữ liệu phiên |
@@ -159,13 +163,16 @@ Các tên sau là contract đề xuất, chưa phải endpoint đã triển khai
 | Operation | Input chính | Validation/response |
 |---|---|---|
 | `list_my_schedule` | Cursor/range | Chỉ phiên được phép thấy; trả `server_now`, thời điểm cập nhật |
-| `get_invitation` | Invite token | Đúng identity và còn hiệu lực; chỉ minimal projection |
+| `get_invitation` | Invite link token | Email đã xác minh có trong danh sách mời và còn hiệu lực; chỉ minimal projection |
 | `get_session` | Commitment ID | Creator/Accepted; projection không gồm email hoặc token của invitee |
 | `create_commitment` | Purpose, start/end/timezone, invitee emails, request ID | Validate và tạo toàn bộ slot trong transaction |
 | `respond_to_invitation` | Token, Accept/Decline, request ID | Đúng invitee; trước start; không cancelled; không nhận lời thay người khác |
 | `check_in` | Commitment ID, request ID | Accepted, chưa cancelled, trong window; trả thời gian/classification chuẩn |
 | `report_outcome` | Commitment ID, outcome, request ID | Có check-in; Left early trước end hoặc Completed từ end; chỉ của actor |
-| `cancel_commitment` | Commitment ID, request ID | Creator và trước start; vô hiệu invite, tăng version |
+| `cancel_commitment` | Commitment ID, request ID | Creator và trước khi mở check-in; vô hiệu invite, tăng version |
+| `update_commitment` | Commitment ID, version, purpose/start/end/màu, invitee emails, request ID | Creator và trước khi mở check-in; kiểm version; đổi giờ thì báo mọi người, Accepted giữ trạng thái; email bị bỏ mất hiệu lực, email mới được gửi lời mời |
+| `resend_invitation` | Commitment ID, invitation ID, request ID | Creator; lời mời còn Pending và còn hạn; giới hạn tần suất gửi |
+| `withdraw_after_change` | Commitment ID, request ID | Accepted member sau khi giờ đổi, trước start; chuyển sang Declined |
 
 Không nhận `confirmed_at`, classification hoặc `actor_id` từ client làm dữ liệu đáng tin. Mỗi response có code rõ như `AUTH_REQUIRED`, `INVITE_UNAVAILABLE`, `WINDOW_CLOSED`, `SESSION_CANCELLED`, `REQUEST_CONFLICT`; lỗi nội bộ không trả chi tiết private/SQL cho app.
 

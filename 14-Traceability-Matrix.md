@@ -1,6 +1,6 @@
 # Traceability Matrix
 
-> 19/10/2026 · Mỗi hàng nối tới development work thực. [Evidence](16-Evidence-Register), [stories](10-User-Stories), [features](09-MVP-Scope-Impact-Effort), [flows](11-Critical-User-Flows), [tasks](13-Project-Foundation-Plan).
+> 19/10/2026 · Cập nhật 25/11/2026 (R-08, US-11). Mỗi hàng nối tới development work thực. [Evidence](16-Evidence-Register), [stories](10-User-Stories), [features](09-MVP-Scope-Impact-Effort), [flows](11-Critical-User-Flows), [tasks](13-Project-Foundation-Plan).
 
 Evidence có thể dẫn tới hypothesis/requirement thử nghiệm, không tự biến thành nhu cầu đã được xác nhận.
 
@@ -13,7 +13,7 @@ Evidence có thể dẫn tới hypothesis/requirement thử nghiệm, không t�
 | E-04: 7/12 thấy khác phòng suy yếu; interpretation chưa rõ | N-05 [I]: cảm giác cùng học với người quen | R-05 [P]: shared view nhẹ, không ép video | US-06 | F-05 | FL-02 | T-08,T-12,T-04,T-15 |
 | H1 [P]: cần quan sát follow-through | N-06 [I]: ghi điều mình báo đã diễn ra | R-06: Completed/Left early/Unconfirmed self-report | US-07 | F-07 | FL-02 | T-13,T-15 |
 | E-06: pressure/visibility concerns | N-07: riêng tư và tự nguyện | R-07: role access, minimal invite view, không public absence | US-08, US-03 | F-02,F-03,F-04,F-05,F-06,F-07,F-08 | FL-01, FL-02 | T-07,T-10,T-14,T-19 |
-| Rủi ro plan thay đổi [I], không có finding survey riêng | N-08 [I]: tránh lời hẹn/reminder cũ | R-08: creator hủy trước start, đổi giờ bằng tạo mới | US-10 | F-08 | FL-01 | T-09,T-11,T-14 |
+| Rủi ro plan thay đổi [I]; usability test 25/11 (TC-008: không thấy nút sửa để thêm người hay sửa) | N-08 [I]: tránh lời hẹn/reminder cũ | R-08: creator sửa hoặc hủy trước khi mở check-in, đổi giờ báo mọi người | US-10, US-11 | F-08 | FL-01 | T-09,T-11,T-14 |
 
 ## Research và project work
 

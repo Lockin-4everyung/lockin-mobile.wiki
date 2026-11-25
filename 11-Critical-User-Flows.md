@@ -2,9 +2,11 @@
 
 > 19/10/2026 · Logic sản phẩm, chưa thiết kế UI chi tiết. Window và quyền ở [Product Rules](17-Product-Rules-Metrics).
 
+> Cập nhật 25/11/2026 · Đồng bộ với prototype Figma sau usability test Assignment 2 (xem [Prototype Updates](20-Prototype-Updates)).
+
 ## FL-01 - Tạo, mời và trả lời
 
-Stories: US-01/02/03/08/09/10. Tasks: T-07/08/09/10/14.
+Stories: US-01/02/03/08/09/10/11. Tasks: T-07/08/09/10/14.
 
 ~~~mermaid
 flowchart TD
@@ -16,12 +18,12 @@ flowchart TD
     E --> F{"Server đã xác nhận lưu?"}
     F -- "Không" --> G["Giữ dữ liệu và thử lại cùng request"]
     G --> E
-    F -- "Có" --> H["Chia sẻ link mời qua công cụ quen"]
+    F -- "Có" --> H["App gửi email mời; creator có thể chia sẻ link chung qua công cụ quen"]
     H --> I{"Invitee mở link?"}
     I -- "Chưa" --> J["Giữ Pending đến start"]
     J --> K(["Đến start: Expired, không tự Accept"])
     I -- "Có" --> L["Xác thực đúng invitee, giữ lời mời qua onboarding"]
-    L --> M{"Đúng quyền, phiên chưa hủy và còn trước start?"}
+    L --> M{"Email có trong danh sách mời, phiên chưa hủy và còn trước start?"}
     M -- "Không" --> N(["Kết thúc: invalid, expired hoặc wrong-user"])
     M -- "Có" --> O["Xem inviter, giờ và giải thích visibility"]
     O --> P{"Chọn Accept hay Decline?"}
@@ -32,11 +34,14 @@ flowchart TD
     S -- "Chưa" --> T["Hiện chưa gửi, cho retry trước start"]
     T --> M
     S -- "Rồi" --> U(["Kết thúc: trạng thái rõ, không coi là có mặt"])
-    E -. "Creator hủy trước start" .-> V["Cancelled, thu hồi lời mời và nhắc"]
+    E -. "Creator hủy trước khi mở check-in" .-> V["Cancelled, thu hồi lời mời và nhắc"]
     V --> W(["Kết thúc: thông báo kế hoạch đã hủy"])
+    E -. "Creator sửa trước khi mở check-in" .-> X{"Đổi ngày/giờ?"}
+    X -- "Có" --> Y["Xác nhận; mọi người nhận giờ mới, Accepted có thể chọn Không đi được"]
+    X -- "Không" --> Z["Lưu thay đổi; người bị bỏ khỏi danh sách mất quyền mở link"]
 ~~~
 
-Không ai nhận lời thì creator có thể mời tiếp trước start hoặc hủy. Sau start không nhận thêm RSVP trong MVP. Gửi trùng/lưu trùng dùng cùng request, không tạo commitment mới khi retry. Conflict lịch chỉ cảnh báo; không truy cập lịch cá nhân bên ngoài.
+Không ai nhận lời thì creator có thể gửi lại email, sửa danh sách mời hoặc hủy trước khi mở check-in. Sau start không nhận thêm RSVP trong MVP. Gửi trùng/lưu trùng dùng cùng request, không tạo commitment mới khi retry. Conflict lịch chỉ cảnh báo; không truy cập lịch cá nhân bên ngoài.
 
 ## FL-02 - Nhắc, check-in và tự báo kết quả
 
