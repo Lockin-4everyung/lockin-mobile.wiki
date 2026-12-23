@@ -1,10 +1,28 @@
-# LockIn - Assignment 1
+# LockIn - Tài liệu dự án (Assignment 1, 2 & 3)
 
-> Updated 20/10/2026 · Product discovery & project foundation.
+> Cập nhật 23/12/2026 · **LockIn v1.0.0 đã phát hành trên Android 13+ (API 33+)** · Đang chạy User Testing & tổng hợp đánh giá Assignment 3.
 
-**Product direction:** lời hẹn tự học với 1-3 bạn quen → giờ rõ → RSVP → nhắc → check-in → outcome tự báo cáo. H1 còn cần kiểm chứng so với chat/lịch; hoãn public rooms và chat/video riêng.
+**Product direction:** lời hẹn tự học với 1-3 bạn quen -> giờ rõ -> RSVP -> nhắc cục bộ -> điểm danh (check-in) -> tự báo kết quả (outcome) và lưu lịch sử cá nhân.
 
-## Mục lục theo đề
+## Bản phát hành v1.0.0 & Deliverables Assignment 3
+
+| Hạng mục | Liên kết | Trạng thái |
+|---|---|---|
+| **Android APK (v1.0.0)** | [LockIn-FE Release v1.0.0](https://github.com/Lockin-4everyung/Lockin-FE/releases/tag/v1.0.0) ([Tải trực tiếp LockIn.apk](https://github.com/Lockin-4everyung/Lockin-FE/releases/latest/download/LockIn.apk)) | Đã phát hành |
+| **Backend Production** | [https://lockin-backend-mgme.onrender.com](https://lockin-backend-mgme.onrender.com) · [Swagger API Docs](https://lockin-backend-mgme.onrender.com/api/docs) | Đang hoạt động |
+| **Landing Page** | [https://lockin-4everyung.github.io/lockin-landing-page/](https://lockin-4everyung.github.io/lockin-landing-page/) | Public |
+| **Figma Prototype & Behance** | [Figma LockIn_MobileApp](https://www.figma.com/design/7Vm0iAHHDj2LtIL7AGjpC7/LockIn_MobileApp) · [Behance Case Study](https://www.behance.net/gallery/258989129/LockIn-Mobile-App-UIUX-Case-Study) | Hoàn tất |
+| **Form User Testing** | [Khảo sát trải nghiệm LockIn v1.0.0](https://docs.google.com/forms/d/e/1FAIpQLSeymKfYuWzOMaqU557EviiTlY2Ij6vxWmzIYd8Z4J3fXWtKWQ/viewform) | Đang thu thập |
+| **Tổng quan Release & Đánh giá** | [21 Release v1.0.0 & Evaluation](21-Release-v1.0.0-and-Evaluation) | Đang cập nhật |
+
+### Các kho mã nguồn trong Organization
+
+- [Lockin-FE](https://github.com/Lockin-4everyung/Lockin-FE): Ứng dụng di động Android (Expo SDK 58 / React Native 0.88 / TypeScript).
+- [lockin-backend](https://github.com/Lockin-4everyung/lockin-backend): REST API Backend (NestJS 11 / Prisma 6 / Supabase PostgreSQL 17 / Mailjet HTTPS / Sentry).
+- [lockin-landing-page](https://github.com/Lockin-4everyung/lockin-landing-page): Trang giới thiệu sản phẩm và hướng dẫn cài đặt APK (GitHub Pages).
+- [lockin-mobile](https://github.com/Lockin-4everyung/lockin-mobile): Tài liệu kiến trúc, hợp đồng API và GitHub Wiki dự án.
+
+## Mục lục Assignment 1 & 2 (Product Discovery & Design)
 
 | Yêu cầu | Trang |
 |---|---|
@@ -38,6 +56,6 @@
 
 [Organization](https://github.com/Lockin-4everyung) · [Repository](https://github.com/Lockin-4everyung/lockin-mobile) · [GitHub Project](https://github.com/orgs/Lockin-4everyung/projects/1/views/1).
 
-Project #1 có 20 issue, 4 milestone và [All Tasks table](https://github.com/orgs/Lockin-4everyung/projects/1/views/2); giữ trạng thái Backlog, Todo, In Progress, In Review, Done. Nhóm đã xác nhận phân công ngày 20/10/2026: Huy phân tích số liệu/hỗ trợ research, Minh Phan phụ trách GitHub setup, Hùng phụ trách Figma, Đức Minh lead/tạo Form/research. Đã gán các task phù hợp; 7 task code/QA phần mềm chưa có người được chỉ định. [GitHub Wiki](https://github.com/Lockin-4everyung/lockin-mobile/wiki) là bản xuất bản; nguồn được lưu trong repo. [Danh sách việc còn lại](15-Submission-Checklist).
+Project #1 có 20 issue, 4 milestone và [All Tasks table](https://github.com/orgs/Lockin-4everyung/projects/1/views/2); giữ trạng thái Backlog, Todo, In Progress, In Review, Done. Đến mốc phát hành v1.0.0 (23/12/2026), 17/20 task nền tảng, thiết kế, cài đặt và kiểm thử kỹ thuật đã chuyển sang **Done**; 3 task còn lại (`T-15`, `T-16`, `T-20`) đang **In Progress** cho giai đoạn chạy User Testing thực tế, tổng hợp đánh giá và nộp báo cáo cuối kỳ. [GitHub Wiki](https://github.com/Lockin-4everyung/lockin-mobile/wiki) là bản xuất bản công khai. [Danh sách việc còn lại](15-Submission-Checklist).
 
 Số liệu survey là retrospective self-report, không phải quan sát sản phẩm. HCMUT là bối cảnh theo ZIP, chưa xác minh affiliation từng người. Kế hoạch follow-up [P] không được đọc như kết quả đã có.

@@ -20,6 +20,7 @@
 - [18 Research Protocol](18-Research-Protocol)
 - [19 Project Architecture](19-Project-Architecture)
 - [20 Prototype Updates](20-Prototype-Updates)
+- [21 Release v1.0.0 & Evaluation](21-Release-v1.0.0-and-Evaluation)
 
 - [Survey summary](Survey-Summary)
 - [Survey aggregate](Survey-Aggregates)
