@@ -30,7 +30,7 @@
 | 2.2 Mobile Product Rationale | [Task, capabilities, constraints và alternatives](02-Mobile-Product-Rationale) |
 | 2.3 Critical Assumptions | [A1–A8, riskiest assumption H1](03-Critical-Assumptions) |
 | 2.4 Evidence Plan | [Câu hỏi, chọn mẫu, method và decision rules](04-Evidence-Plan) |
-| 2.5 User / Market Research | [12 phản hồi, findings, contradictions và limitations](05-User-Market-Research) |
+| 2.5 User / Market Research | [19 phản hồi (cập nhật 10/11/2026), findings, contradictions và limitations](05-User-Market-Research) |
 | 2.6 Existing Solutions & Alternatives | [6 dịch vụ và một workflow offline, lessons](06-Existing-Solutions-Alternatives) |
 | 2.7 Evidence Evaluation & Product Decisions | [Decision theo assumption và thay đổi scope](07-Evidence-Evaluation-Product-Decisions) |
 | 2.8 Business Canvas | [Canvas 3×3 và quan hệ các ô](08-Business-Canvas) |

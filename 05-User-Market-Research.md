@@ -1,5 +1,6 @@
-> **LockIn · CO3043 · Assignment 1 · Revised 20/10/2026**  
-> Survey: 12 respondents (HCMUT internal); [S] survey, [D] desk research, [I] inference, [P] future test.
+> **LockIn · CO3043 · Assignment 1 · Revised 20/10/2026 (Cập nhật số liệu khảo sát N=19 ngày 23/12/2026)**  
+> Survey ban đầu ở Assignment 1: 12 respondents (08–12/10/2026); sau khi mở rộng thu thập đến **10/11/2026** đạt **N = 19 respondents** (xem số liệu đầy đủ đã cập nhật tại [Survey Summary](Survey-Summary) và [Survey Aggregates](Survey-Aggregates)). Các xu hướng cốt lõi giữ nguyên: **15/19 (78,9%)** gặp trục trặc ở lần tự học gần nhất, **61/85 (71,8%)** phiên dự định hoàn thành phần lớn, **13/13 (100%)** người từng hẹn bạn thấy tăng trách nhiệm (dù **0/13** giữ được đúng giờ trọn buổi), **Q10 mean = 3,21/5** và **Q15 phòng công khai mean = 2,74/5**.  
+> Ký hiệu nguồn: `[S]` survey, `[D]` desk research, `[I]` inference, `[P]` future test.
 
 ## 2.5. User / Market Research
 
