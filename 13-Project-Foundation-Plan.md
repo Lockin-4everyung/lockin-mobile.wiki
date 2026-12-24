@@ -21,7 +21,7 @@ Phân công do người dùng xác nhận ngày 20/10/2026. Github username đã
 
 | Thành viên | GitHub | Trách nhiệm đã chốt |
 |---|---|---|
-| Huy Nguyễn | [huynguyen1234567890](https://github.com/huynguyen1234567890) | Phân tích số liệu khảo sát, hỗ trợ nghiên cứu |
+| Nguyễn Đức Huy | [huynguyen1234567890](https://github.com/huynguyen1234567890) | Phân tích số liệu khảo sát, hỗ trợ nghiên cứu |
 | Minh Phan | [minhphan-hcmut](https://github.com/minhphan-hcmut) | Repository, Organization, GitHub Project và tài liệu setup |
 | Hùng | [Hungg101](https://github.com/Hungg101) | Thiết kế/prototype Figma |
 | Đức Minh | [DucMinh2211](https://github.com/DucMinh2211) | Team lead, tạo Google Form, research và điều phối/review sản phẩm |
